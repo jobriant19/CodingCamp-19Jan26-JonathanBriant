@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1><i class="fas fa-tasks"></i> To-Do List App</h1>
+        </header>
+
+        <main class="app-main">
+            <div class="input-section">
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="Tambahkan tugas baru...">
+                    <input type="date" id="dateInput">
+                    <button id="addBtn" class="btn-primary">
+                        <i class="fas fa-plus"></i> Tambah
+                    </button>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <div class="filter-section">
+                    <h3><i class="fas fa-filter"></i> FILTER</h3>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Semua</button>
+                        <button class="filter-btn" data-filter="pending">Belum Selesai</button>
+                        <button class="filter-btn" data-filter="completed">Selesai</button>
+                        <button class="filter-btn" data-filter="today">Hari Ini</button>
+                        <button class="filter-btn" data-filter="upcoming">Mendatang</button>
+                    </div>
+                </div>
+                
+                <div class="stats-section">
+                    <div class="stat-card">
+                        <span class="stat-count" id="totalTasks">0</span>
+                        <span class="stat-label">Total Tugas</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-count" id="pendingTasks">0</span>
+                        <span class="stat-label">Belum Selesai</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-count" id="completedTasks">0</span>
+                        <span class="stat-label">Selesai</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">
+                    <h3><i class="fas fa-list-check"></i> DAFTAR TUGAS</h3>
+                    <button id="deleteAllBtn" class="btn-danger">
+                        <i class="fas fa-trash"></i> HAPUS SEMUA
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="col-task">TUGAS</th>
+                                <th class="col-date">DEADLINE</th>
+                                <th class="col-status">STATUS</th>
+                                <th class="col-actions">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="taskTableBody">
+                            <!-- Task rows will be inserted here dynamically -->
+                            <tr id="noTaskRow">
+                                <td colspan="4" class="no-task">
+                                    <i class="fas fa-clipboard-list"></i>
+                                    <p>Tidak ada tugas yang ditemukan</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>To-Do List App &copy; 2026 - Created By JoBriant</i></p>
+        </footer>
+    </div>
+
+    <!-- Modal for editing tasks -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Tugas</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="editTaskInput">Nama Tugas</label>
+                    <input type="text" id="editTaskInput" placeholder="Masukkan nama tugas...">
+                </div>
+                <div class="form-group">
+                    <label for="editDateInput">Deadline</label>
+                    <input type="date" id="editDateInput">
+                </div>
+                <div class="form-group">
+                    <label for="editStatusInput">Status</label>
+                    <select id="editStatusInput">
+                        <option value="pending">Belum Selesai</option>
+                        <option value="completed">Selesai</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelEditBtn" class="btn-secondary">Batal</button>
+                <button id="saveEditBtn" class="btn-primary">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
